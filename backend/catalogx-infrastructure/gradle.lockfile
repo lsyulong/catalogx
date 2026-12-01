@@ -1,0 +1,33 @@
+# This is a Gradle generated file for dependency locking.
+# Manual edits can break the build and are not advised.
+# This file is expected to be part of source control.
+com.baomidou:mybatis-plus-annotation:3.5.17=compileClasspath
+com.baomidou:mybatis-plus-core:3.5.17=compileClasspath
+com.baomidou:mybatis-plus-extension:3.5.17=compileClasspath
+com.baomidou:mybatis-plus-jsqlparser-common:3.5.17=compileClasspath
+com.baomidou:mybatis-plus-jsqlparser:3.5.17=compileClasspath
+com.baomidou:mybatis-plus-solon-plugin:3.5.17=compileClasspath
+com.fasterxml.jackson.core:jackson-annotations:2.21=compileClasspath
+com.fasterxml.jackson.core:jackson-core:2.21.8=compileClasspath
+com.fasterxml.jackson.core:jackson-databind:2.21.8=compileClasspath
+com.fasterxml.jackson:jackson-bom:2.21.8=compileClasspath
+com.github.jsqlparser:jsqlparser:5.2=compileClasspath
+com.zaxxer:HikariCP:7.1.0=compileClasspath
+io.netty:netty-bom:4.2.20.Final=compileClasspath
+org.flywaydb:flyway-core:13.12.1=compileClasspath
+org.flywaydb:flyway-database-cockroachdb:13.12.1=compileClasspath
+org.flywaydb:flyway-database-postgresql:13.12.1=compileClasspath
+org.jspecify:jspecify:1.0.0=compileClasspath
+org.mybatis:mybatis:3.5.19=compileClasspath
+org.noear:eggg:1.1.5=compileClasspath
+org.noear:mybatis-solon-plugin:4.1.1=compileClasspath
+org.noear:solon-cache:4.1.1=compileClasspath
+org.noear:solon-data:4.1.1=compileClasspath
+org.noear:solon-expression:4.1.1=compileClasspath
+org.noear:solon-proxy:4.1.1=compileClasspath
+org.noear:solon-security-vault:4.1.1=compileClasspath
+org.noear:solon-serialization-javabin:4.1.1=compileClasspath
+org.noear:solon:4.1.1=compileClasspath
+org.ow2.asm:asm:9.10=compileClasspath
+org.slf4j:slf4j-api:2.0.18=compileClasspath
+empty=annotationProcessor

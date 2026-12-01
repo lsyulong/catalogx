@@ -1,0 +1,29 @@
+services:
+  server:
+    environment:
+      CATALOGX_LANCE_WORKER_URL: ${CATALOGX_LANCE_WORKER_URL:-http://lance-worker:5190}
+      CATALOGX_LANCE_WORKSPACE: ${CATALOGX_LANCE_WORKSPACE:-}
+      CATALOGX_LANCE_CONNECTION: ${CATALOGX_LANCE_CONNECTION:-}
+      CATALOGX_LANCE_WORKER_TOKEN: ${CATALOGX_LANCE_WORKER_TOKEN:-}
+    networks: [default, lance-internal]
+  lance-worker:
+    profiles: [lance]
+    build:
+      context: ../..
+      dockerfile: deploy/compose/lance-worker.Dockerfile
+    environment:
+      LANCE_WORKER_TOKEN: ${CATALOGX_LANCE_WORKER_TOKEN:-}
+      LANCE_WORKER_WAREHOUSE: ${CATALOGX_LANCE_DATASET_ROOT:-/warehouse}
+    volumes:
+      - type: bind
+        source: ${CATALOGX_LANCE_WAREHOUSE:-./lance-warehouse}
+        target: ${CATALOGX_LANCE_DATASET_ROOT:-/warehouse}
+        read_only: true
+        bind:
+          create_host_path: false
+    mem_limit: 3g
+    cpus: 2
+    networks: [lance-internal]
+networks:
+  lance-internal:
+    internal: true

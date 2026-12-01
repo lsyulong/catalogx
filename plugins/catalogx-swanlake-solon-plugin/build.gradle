@@ -1,0 +1,8 @@
+dependencies {
+    implementation project(':backend:catalogx-spi')
+    compileOnly libs.solon.web
+    compileOnly libs.jackson.databind
+    implementation 'org.apache.arrow:flight-sql:19.0.0'
+    runtimeOnly 'org.apache.arrow:arrow-memory-netty:19.0.0'
+}
+tasks.withType(Test).configureEach { jvmArgs '--add-opens=java.base/java.nio=ALL-UNNAMED' }

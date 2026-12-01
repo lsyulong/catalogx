@@ -1,0 +1,120 @@
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.sources {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.sources dt {
+  font-weight: 640;
+}
+.sources dd,
+.origin {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+  color: #526985;
+}
+.relationships {
+  border-top: 1px solid #e1e9f4;
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.relationships span {
+  display: block;
+  color: #526985;
+}
+.hint {
+  margin: 0;
+  color: #526985;
+  overflow-wrap: anywhere;
+}
+.continuation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f4f8fd;
+}
+.selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  color: #526985;
+  overflow-wrap: anywhere;
+}
+.selection strong {
+  color: #182e4b;
+}
+.filterGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d8e5f5;
+  border-radius: 8px;
+}
+.filterGroup legend {
+  padding: 0 4px;
+  color: #29415f;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ratioResult {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 14px 0;
+  border: 1px solid #d8e5f5;
+  border-radius: 10px;
+  background: #f4f8fd;
+}
+.ratioResult > div {
+  min-width: 0;
+  padding: 0 clamp(10px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+.ratioResult > div + div {
+  border-inline-start: 1px solid #d8e5f5;
+}
+.ratioResult dt {
+  margin-bottom: 4px;
+  color: #526985;
+  font-size: 0.875rem;
+}
+.ratioResult dd {
+  margin: 0;
+  color: #182e4b;
+  font-size: clamp(1rem, 2.1vw, 1.5rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.ratioResult > div:first-child dd {
+  color: #1948ad;
+}
+.sql {
+  overflow: auto;
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px solid #d8e5f5;
+  border-radius: 8px;
+  background: #f4f8fd;
+  color: #182e4b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

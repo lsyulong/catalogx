@@ -1,0 +1,32 @@
+import type { components } from './generated/api';
+
+type Schema = components['schemas'];
+export type Role = Schema['Role'];
+export type User = Schema['Actor'];
+export type Workspace = Schema['Workspace'];
+export type Session = Schema['Session'];
+export type LoginResponse = Schema['LoginResponse'];
+export type PageSlice<T> = Omit<Schema['AssetPage'], 'items'> & { items: T[] };
+export type Asset = Schema['Asset'];
+export type AuditEvent = Schema['AuditEvent'];
+export type Member = Schema['Member'];
+export type PublicUser = Schema['PublicUser'];
+export type Provider = Schema['Provider'];
+export type ProviderHealth = Schema['ProviderHealth'];
+export type QueryExecution = Schema['QueryExecution'];
+export type QueryResult = Schema['QueryResult'];
+export type MetadataManifest = Schema['MetadataManifest'];
+export type MetadataRequest = Schema['MetadataRequest'];
+export type MetadataOutcome = Schema['MetadataOutcome'];
+export type MetadataJournal = Schema['MetadataJournal'];
+export type QueryRun = Schema['QueryRun'];
+export type SavedAnalysis = Schema['SavedAnalysis'];
+export type CatalogBinding = Schema['CatalogBinding'];
+export type QuerySession = Schema['QuerySession'];
+export type SyncTask = Schema['SyncTask'];
+export type SyncRun = Schema['SyncRun'];
+export type SyncChange = Schema['SyncChange'];
+export type SyncTaskInput = Schema['SyncTaskInput'];
+export type AssetObservation = Schema['AssetObservation'];
+
+export type Ownership = Schema['Ownership'];

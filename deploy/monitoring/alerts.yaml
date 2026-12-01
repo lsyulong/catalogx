@@ -1,0 +1,22 @@
+groups:
+  - name: catalogx
+    rules:
+      - alert: CatalogXControlPlaneNotReady
+        expr: catalogx_control_plane_ready == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "CatalogX control plane cannot access its database" }
+      - alert: CatalogXExecutionFailures
+        expr: sum(rate(catalogx_work_transitions_total{work=~"QUERY|EXPORT|SYNC",state="FAILED"}[5m])) > 0.02
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "CatalogX execution failures need investigation" }
+      - alert: CatalogXResultDiskLow
+        expr: catalogx_result_storage_free_bytes < 1073741824
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "CatalogX result storage has less than 1 GiB available" }
+      - alert: CatalogXMaintenanceFailures
+        expr: increase(catalogx_work_transitions_total{work="MAINTENANCE",state="FAILED"}[30m]) > 0
+        labels: { severity: warning }
+        annotations: { summary: "CatalogX retention cleanup failed" }

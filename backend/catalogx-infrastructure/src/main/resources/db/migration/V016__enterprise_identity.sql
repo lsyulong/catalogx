@@ -1,0 +1,12 @@
+ALTER TABLE cx_user ADD COLUMN authentication_type varchar(10) NOT NULL DEFAULT 'LOCAL' CHECK(authentication_type IN ('LOCAL','OIDC'));
+ALTER TABLE cx_membership ADD COLUMN auth_origin varchar(10) NOT NULL DEFAULT 'LOCAL' CHECK(auth_origin IN ('LOCAL','OIDC'));
+CREATE TABLE cx_oidc_state(id varchar(64) PRIMARY KEY,browser_hash varchar(64) NOT NULL,nonce varchar(100) NOT NULL,encrypted_verifier text NOT NULL,created_at timestamptz NOT NULL,expires_at timestamptz NOT NULL);
+CREATE INDEX ix_oidc_state_expiry ON cx_oidc_state(expires_at);
+CREATE TABLE cx_oidc_ticket(id varchar(64) PRIMARY KEY,browser_hash varchar(64) NOT NULL,user_id varchar(64) NOT NULL REFERENCES cx_user(id),auth_version bigint NOT NULL,expires_at timestamptz NOT NULL);
+CREATE INDEX ix_oidc_ticket_expiry ON cx_oidc_ticket(expires_at);
+CREATE TABLE cx_external_identity(id varchar(64) PRIMARY KEY,issuer varchar(500) NOT NULL,subject varchar(255) NOT NULL,user_id varchar(64) NOT NULL REFERENCES cx_user(id),enabled boolean NOT NULL DEFAULT true,version bigint NOT NULL DEFAULT 0,UNIQUE(issuer,subject));
+CREATE INDEX ix_external_identity_user ON cx_external_identity(user_id);
+CREATE TABLE cx_oidc_sid(id varchar(64) PRIMARY KEY,issuer varchar(500) NOT NULL,sid varchar(255) NOT NULL,user_id varchar(64) NOT NULL REFERENCES cx_user(id),expires_at timestamptz NOT NULL,UNIQUE(issuer,sid,user_id));
+CREATE TABLE cx_oidc_logout_replay(id varchar(64) PRIMARY KEY,expires_at timestamptz NOT NULL);
+CREATE TABLE cx_login_window(id varchar(64) PRIMARY KEY,window_start bigint NOT NULL,attempts integer NOT NULL,expires_at timestamptz NOT NULL);
+CREATE INDEX ix_login_window_expiry ON cx_login_window(expires_at);

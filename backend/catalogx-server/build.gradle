@@ -1,0 +1,38 @@
+plugins { id 'application' }
+dependencies {
+    implementation project(':backend:catalogx-core')
+    implementation project(':backend:catalogx-infrastructure')
+    runtimeOnly project(':plugins:catalogx-gravitino-solon-plugin')
+    runtimeOnly project(':plugins:catalogx-swanlake-solon-plugin')
+    implementation libs.nimbus.jose
+    implementation libs.solon.web
+    implementation libs.solon.jackson
+    implementation libs.solon.data
+    implementation libs.satoken.solon
+    runtimeOnly libs.solon.logging
+    testImplementation('io.zonky.test:embedded-postgres:2.2.2') { exclude group: 'io.zonky.test.postgres' }
+    testImplementation enforcedPlatform('io.zonky.test.postgres:embedded-postgres-binaries-bom:18.3.0')
+    def os = System.getProperty('os.name').toLowerCase(java.util.Locale.ROOT)
+    def platformName = os.contains('win') ? 'windows' : os.contains('mac') ? 'darwin' : 'linux'
+    def platformArch = ['aarch64', 'arm64'].contains(System.getProperty('os.arch')) ? 'arm64v8' : 'amd64'
+    testRuntimeOnly "io.zonky.test.postgres:embedded-postgres-binaries-${platformName}-${platformArch}:18.3.0"
+    testImplementation libs.postgresql
+    testImplementation libs.flyway.core
+}
+application { mainClass = 'io.catalogx.server.CatalogxApplication' }
+application { applicationDefaultJvmArgs = ['--add-opens=java.base/java.nio=ALL-UNNAMED'] }
+// Solon / MyBatis native registries are process-global; integration app lifecycles need fresh JVMs.
+tasks.withType(Test).configureEach { forkEvery = 1; jvmArgs '--add-opens=java.base/java.nio=ALL-UNNAMED'; inputs.file(rootProject.file('tools/admin.py')) }
+sourceSets.test.resources.srcDir(rootProject.file('contracts/openapi'))
+dependencyLocking { ignoredDependencies.add('io.zonky.test.postgres:*') }
+tasks.register('verifyRuntimeDependencies') {
+    doLast {
+        def modules = configurations.runtimeClasspath.incoming.resolutionResult.allComponents
+                .collect { it.id }.findAll { it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+        def forbidden = modules.findAll { it.group.startsWith('org.springframework') || it.group == 'io.gitee.simpledao' || it.module == 'mybatis-spring' }
+        if (!forbidden.empty) throw new GradleException("Unexpected runtime dependencies: ${forbidden}")
+        def evidence = layout.buildDirectory.file('reports/runtime-dependencies.txt').get().asFile
+        evidence.parentFile.mkdirs()
+        evidence.text = modules.collect { "${it.group}:${it.module}:${it.version}" }.sort().join('\n') + '\n'
+    }
+}

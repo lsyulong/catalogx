@@ -1,0 +1,12 @@
+dependencies {
+    api project(':backend:catalogx-core')
+    implementation libs.jackson.databind
+    implementation libs.solon.data
+    implementation libs.mybatisplus.solon
+    implementation libs.mybatisplus.parser
+    constraints { implementation libs.solon.mybatis }
+    implementation libs.hikari
+    implementation libs.flyway.core
+    implementation libs.flyway.postgresql
+    runtimeOnly libs.postgresql
+}

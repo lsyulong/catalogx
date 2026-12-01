@@ -1,0 +1,30 @@
+name: catalogx-services
+services:
+  gravitino:
+    image: apache/gravitino@sha256:83648466aa352f35e91e9de79b3b4616d786efbd189276ca66c0b910b14af7f6
+    environment:
+      GRAVITINO_MEM: -Xms256m -Xmx512m -XX:MaxMetaspaceSize=256m
+    ports: ["127.0.0.1:8090:8090"]
+    restart: unless-stopped
+  swanlake:
+    image: ghcr.io/swanlake-io/swanlake@sha256:601aef8de60ab06ba9a96050ed05da29fa1127e976b276cae2f3f419b05c9292
+    environment:
+      SWANLAKE_HOST: 0.0.0.0
+      RUST_LOG: warn
+      SWANLAKE_SESSION_ID_MODE: peer_addr
+      SWANLAKE_MAX_SESSIONS: 16
+      SWANLAKE_SESSION_TIMEOUT_SECONDS: 60
+      SWANLAKE_DUCKDB_THREADS: 2
+      SWANLAKE_DUCKLAKE_INIT_SQL: "ATTACH 'host=db dbname=catalogx_demo user=catalogx_demo' AS demo (TYPE postgres, READ_ONLY);"
+      PGPASSWORD: ${CATALOGX_DEMO_DATABASE_PASSWORD:?Initialize demo database first}
+    ports: ["127.0.0.1:4214:4214", "127.0.0.1:4215:4215"]
+    mem_limit: 1g
+    volumes: ["swanlake-home:/home/swanlake"]
+    cpus: 2
+    restart: unless-stopped
+networks:
+  default:
+    external: true
+    name: catalogx_default
+volumes:
+  swanlake-home:

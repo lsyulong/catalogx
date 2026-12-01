@@ -1,0 +1,16 @@
+plugins { id 'application' }
+dependencies {
+    implementation project(':backend:catalogx-spi')
+    implementation 'org.lance:lance-core:12.0.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+}
+application {
+    mainClass = 'io.catalogx.lance.LanceWorker'
+    applicationDefaultJvmArgs = [
+        '--add-opens=java.base/java.nio=ALL-UNNAMED',
+        '-Djdk.httpserver.maxConnections=32',
+        '-Dsun.net.httpserver.maxReqHeaderSize=8192',
+        '-Dsun.net.httpserver.maxReqTime=5',
+        '-Dsun.net.httpserver.maxRspTime=25'
+    ]
+}

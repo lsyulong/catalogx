@@ -1,0 +1,17 @@
+.gradle/
+**/build/
+**/node_modules/
+apps/web/dist/
+apps/web/playwright-report/
+apps/web/test-results/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+local-data/
+out/
+
+**/__pycache__/
+*.pyc

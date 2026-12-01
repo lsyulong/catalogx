@@ -1,0 +1,10 @@
+dependencies {
+    implementation project(':backend:catalogx-spi')
+    compileOnly libs.solon.web
+    compileOnly libs.solon.jackson
+    testImplementation libs.solon.jackson
+}
+tasks.named('processResources') {
+    from(rootProject.file('contracts/upstream/gravitino/2.0.0-dev-f3fe94d14/LICENSE')) { into 'META-INF/licenses/gravitino' }
+    from(rootProject.file('contracts/upstream/gravitino/2.0.0-dev-f3fe94d14/NOTICE')) { into 'META-INF/licenses/gravitino' }
+}

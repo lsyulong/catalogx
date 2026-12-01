@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" fill="none"><title>目录与分析的概念关系示意</title>
+          <defs>
+            <linearGradient id="baseMetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f8fcff"/><stop offset=".45" stop-color="#dbe7f6"/><stop offset="1" stop-color="#b1c8e3"/></linearGradient>
+            <linearGradient id="topGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#ecf5ff"/><stop offset="1" stop-color="#a4c0e5"/></linearGradient>
+            <linearGradient id="edgeMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90abcf"/><stop offset=".5" stop-color="#e2edfa"/><stop offset="1" stop-color="#7897c0"/></linearGradient>
+            <linearGradient id="blueFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#325feb"/><stop offset="1" stop-color="#173b9c"/></linearGradient>
+            <linearGradient id="mintEdge" x1="0" x2="1"><stop stop-color="#4e86dd"/><stop offset=".55" stop-color="#81d9df"/><stop offset="1" stop-color="#b0f8df"/></linearGradient>
+            <linearGradient id="sourceFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ccddf0"/></linearGradient>
+            <radialGradient id="coreGlow"><stop stop-color="#759fe8" stop-opacity=".35"/><stop offset="1" stop-color="#c6d8ef" stop-opacity="0"/></radialGradient>
+            <filter id="coreShadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#345e99" flood-opacity=".24"/></filter>
+            <filter id="nodeShadow" x="-40%" y="-40%" width="180%" height="210%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#385d8f" flood-opacity=".2"/></filter>
+          </defs>
+          <ellipse cx="348" cy="193" rx="218" ry="83" fill="url(#coreGlow)"/>
+          <path d="m50 229 283-139 279 134M121 264l291-142M175 280 469 137M69 175l267 133M123 149l288 145M167 125l294 146" fill="none" stroke="#8aabd0" stroke-opacity=".17" stroke-width=".8"/>
+          <path d="M132 93h48l95 48M140 218h44l91-47M453 157h49l44-18" fill="none" stroke="#b4c9e4" stroke-width="5"/>
+          <path d="M132 93h48l95 48M140 218h44l91-47M453 157h49l44-18" fill="none" stroke="url(#mintEdge)" stroke-width="2"/>
+          <circle cx="180" cy="93" r="3" fill="#5187db"/><circle cx="184" cy="218" r="3" fill="#69bfc8"/><circle cx="502" cy="157" r="3" fill="#63bbcf"/>
+          <g filter="url(#coreShadow)">
+            <path d="m338 97 159 68v14l-159 72-159-72v-14Z" fill="url(#edgeMetal)" stroke="#89a6cb"/>
+            <path d="m338 94 159 71-159 71-159-71Z" fill="url(#baseMetal)" stroke="#edf6ff"/>
+            <path d="m338 75 159 68v14l-159 72-159-72v-14Z" fill="url(#edgeMetal)" stroke="#8da8cd"/>
+            <path d="m338 72 159 71-159 71-159-71Z" fill="url(#baseMetal)" stroke="#edf6ff"/>
+            <path d="m338 50 159 71v14l-159 71-159-71v-14Z" fill="url(#blueFace)" stroke="#6086c7"/>
+            <path d="m338 48 159 71-159 71-159-71Z" fill="url(#topGlass)" stroke="#f8fcff" stroke-width="1.5"/>
+            <path d="m338 61 130 58-130 58-130-58Z" fill="none" stroke="#fff" stroke-opacity=".8"/>
+            <path d="m179 135 159 71 159-71" fill="none" stroke="url(#mintEdge)" stroke-width="2"/>
+            <path d="m338 206 0 23m0 7v15" stroke="#6e93c6"/>
+            <path d="m226 192 17 7m7 3 7 3m-32 9 17 7m7 3 7 3" stroke="#7397c2" stroke-width="2"/>
+          </g>
+          <g>
+            <rect x="290" y="74" width="96" height="100" fill="transparent"/>
+            <path class="node-outline" d="m338 72 86 38-86 39-86-39Z" fill="#ffffff45" stroke="#aec7e4"/>
+            <ellipse cx="338" cy="122" rx="22" ry="8" fill="#376ee5" opacity=".12"/>
+            <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSI+PHRpdGxlPkNhdGFsb2dYIOajsemVnOagh+iusDwvdGl0bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjVG9wIiB4MT0iOSIgeTE9IjEwIiB4Mj0iNjUiIHkyPSIzMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiM4QUM0RkYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzNBNzVGNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI5NTBDQyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjTGVmdCIgeDE9IjEwIiB5MT0iMjYiIHgyPSI0MiIgeTI9IjcyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM2N0NGNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFBM0NBNSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjQmFzZSIgeDE9IjMzIiB5MT0iNjkiIHgyPSI2OSIgeTI9IjQ5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIzNENDQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUwOEVGNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ4TGlnaHQiIHgxPSI0NCIgeTE9IjI3IiB4Mj0iNjgiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNCOUY4RUUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1NUJFREQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNOSAyNSA0MSA3IDY5IDIzIDU3IDMwIDQxIDIxIDIzIDMxIDkgMjVaIiBmaWxsPSJ1cmwoI2NUb3ApIi8+PHBhdGggZD0iTTkgMjUgMjMgMzFWNDlMNDEgNTlWNzNMOSA1NVYyNVoiIGZpbGw9InVybCgjY0xlZnQpIi8+PHBhdGggZD0iTTIzIDQ5IDQxIDU5IDU3IDUwIDY5IDU3IDQxIDczVjU5TDIzIDQ5WiIgZmlsbD0idXJsKCNjQmFzZSkiLz48cGF0aCBkPSJtNDIgMjkgNy00IDIwIDIyLTcgNC0yMC0yMloiIGZpbGw9InVybCgjeExpZ2h0KSIvPjxwYXRoIGQ9Im02MiAyNSA3IDQtMjAgMjItNy00IDIwLTIyWiIgZmlsbD0iIzUxOENGRiIvPjxwYXRoIGQ9Im00OSAzNiA2IDcgNy03LTYtNy03IDdaIiBmaWxsPSIjRDdGRkY4Ii8+PHBhdGggZD0iTTEwIDI1IDQxIDggNjggMjNNMTAgMjVsMTMgNk00MSA1OXYxMyIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9Ii4yMiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjwvc3ZnPg==" x="317" y="83" width="42" height="42"/>
+            <text x="338" y="143" fill="#254874" font-size="12" text-anchor="middle" font-weight="650">统一资产目录</text>
+          </g>
+          <g filter="url(#nodeShadow)">
+            <rect x="55" y="43" width="106" height="101" fill="transparent"/>
+            <path d="m76 61 61 0 0 58-61 0Z" fill="#91abc9" transform="translate(3 5)"/>
+            <rect class="node-face" x="76" y="61" width="61" height="58" rx="9" fill="url(#sourceFace)" stroke="#fff"/>
+            <text x="106.5" y="97" fill="#365d91" font-size="20" font-weight="650" text-anchor="middle" letter-spacing="-1">PG</text>
+            <text x="107" y="143" fill="#3b597b" font-size="12" text-anchor="middle">PostgreSQL</text>
+            <text x="107" y="161" fill="#536d8c" font-size="12" text-anchor="middle">关系示意</text>
+          </g>
+          <g filter="url(#nodeShadow)">
+            <rect x="59" y="167" width="106" height="101" fill="transparent"/>
+            <path d="m80 185 61 0 0 58-61 0Z" fill="#8ba8c8" transform="translate(3 5)"/>
+            <rect class="node-face" x="80" y="185" width="61" height="58" rx="9" fill="url(#sourceFace)" stroke="#fff"/>
+            <path d="M95 208c0-7 31-7 31 0v14c0 7-31 7-31 0v-14Zm0 0c0 7 31 7 31 0m-31 7c0 7 31 7 31 0" fill="none" stroke="#4b779e" stroke-width="1.5"/>
+            <text x="162" y="246" fill="#3b597b" font-size="12">MySQL</text>
+          </g>
+          <g filter="url(#nodeShadow)">
+            <rect x="525" y="85" width="106" height="101" fill="transparent"/>
+            <path d="m545 105 64 0 0 58-64 0Z" fill="#21437d" transform="translate(3 5)"/>
+            <rect class="node-face" x="545" y="105" width="64" height="58" rx="9" fill="url(#blueFace)" stroke="#89b5fb"/>
+            <path d="m565 124-10 10 10 10m23-20 10 10-10 10m-9-23-5 26" fill="none" stroke="#e1f2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="577" y="189" fill="#3b597b" font-size="12" text-anchor="middle">SQL 分析</text>
+            <text x="577" y="207" fill="#536d8c" font-size="12" text-anchor="middle">在上下文中查询</text>
+          </g>
+          <text x="338" y="276" fill="#58718f" font-size="12" text-anchor="middle">数据源 / 资产目录 / 分析工作流</text>
+        </svg>

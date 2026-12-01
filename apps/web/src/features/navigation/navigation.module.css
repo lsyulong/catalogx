@@ -1,0 +1,109 @@
+.trigger {
+  min-width: 186px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+  color: #61758f;
+  box-shadow: none;
+}
+.triggerLabel {
+  margin-right: auto;
+  font-size: 13px;
+}
+.trigger kbd {
+  margin-left: 19px;
+  padding: 1px 4px;
+  background: #eff4fa;
+  color: #5b7390;
+  border: 1px solid #e1e8f1;
+  border-radius: 3px;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.scope {
+  margin: 5px 0 19px;
+  font-size: 13px;
+  color: #536a84;
+}
+.results {
+  min-height: 90px;
+  max-height: 420px;
+  overflow-y: auto;
+  margin-top: 14px;
+}
+.results ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.results a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 9px;
+  min-height: 68px;
+  border-radius: 7px;
+  color: #244364;
+}
+.results a:hover {
+  background: #edf4ff;
+}
+.resultIcon {
+  width: 37px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #eaf1fc;
+  border: 1px solid #d8e5fa;
+  border-radius: 7px;
+  color: #4671b0;
+}
+.resultName {
+  flex: 1;
+  min-width: 0;
+}
+.resultName strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.resultName small {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+  color: #536a84;
+  overflow-wrap: anywhere;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+}
+.hint {
+  color: #647991;
+  border-top: 1px solid #e1e8f1;
+  padding-top: 15px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+@media (max-width: 1150px) {
+  .trigger {
+    min-width: 140px;
+  }
+  .trigger kbd {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .trigger {
+    min-width: 44px;
+    width: 44px;
+    padding-inline: 10px;
+    justify-content: center;
+  }
+  .triggerLabel {
+    display: none;
+  }
+}

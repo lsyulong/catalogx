@@ -1,0 +1,30 @@
+[versions]
+solon = "4.1.1"
+mybatisplus = "3.5.17"
+satoken = "1.46.0"
+hikari = "7.1.0"
+flyway = "13.12.1"
+postgresql = "42.7.14"
+junit = "5.11.4"
+jackson = "2.21.8"
+netty = "4.2.20.Final"
+guava = "33.7.2-jre"
+
+[libraries]
+nimbus-jose = { module = "com.nimbusds:nimbus-jose-jwt", version = "10.10" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+solon-web = { module = "org.noear:solon-web", version.ref = "solon" }
+solon-data = { module = "org.noear:solon-data", version.ref = "solon" }
+solon-jackson = { module = "org.noear:solon-serialization-jackson", version.ref = "solon" }
+solon-logging = { module = "org.noear:solon-logging-simple", version.ref = "solon" }
+solon-mybatis = { module = "org.noear:mybatis-solon-plugin", version.ref = "solon" }
+mybatisplus-solon = { module = "com.baomidou:mybatis-plus-solon-plugin", version.ref = "mybatisplus" }
+mybatisplus-parser = { module = "com.baomidou:mybatis-plus-jsqlparser", version.ref = "mybatisplus" }
+satoken-solon = { module = "cn.dev33:sa-token-solon-plugin", version.ref = "satoken" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+junit = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher", version = "1.11.4" }
+

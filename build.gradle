@@ -1,0 +1,72 @@
+plugins { id 'base' }
+
+configurations { javaFormatter }
+dependencies { javaFormatter('com.google.googlejavaformat:google-java-format:1.24.0:all-deps') { transitive = false } }
+
+allprojects {
+    group = 'io.catalogx'
+    version = '0.5.0-SNAPSHOT'
+    repositories { mavenCentral() }
+}
+
+def javaModules = subprojects.findAll { it.path.count(':') == 2 }
+configure(javaModules) {
+    apply plugin: 'java-library'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+    dependencyLocking { lockAllConfigurations() }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-parameters', '-Xlint:unchecked', '-Xlint:deprecation', '-Werror']
+    }
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        maxParallelForks = 1
+        testLogging { events 'failed', 'skipped'; exceptionFormat 'full' }
+    }
+    dependencies {
+        testImplementation rootProject.libs.junit
+        testRuntimeOnly rootProject.libs.junit.launcher
+        if (!(project.name in ['catalogx-spi', 'catalogx-core'])) {
+            implementation enforcedPlatform("com.fasterxml.jackson:jackson-bom:${rootProject.libs.versions.jackson.get()}")
+            implementation enforcedPlatform("io.netty:netty-bom:${rootProject.libs.versions.netty.get()}")
+            constraints {
+                implementation("com.google.guava:guava:${rootProject.libs.versions.guava.get()}")
+            }
+        }
+    }
+}
+
+tasks.register('verifyArchitecture') {
+    dependsOn ':backend:catalogx-server:verifyRuntimeDependencies'
+    doLast {
+        def spi = project(':backend:catalogx-spi')
+        if (!spi.configurations.compileClasspath.allDependencies.empty) {
+            throw new GradleException('SPI must remain dependency-free Java.')
+        }
+    }
+}
+def javaSources = fileTree(projectDir) {
+    include 'backend/**/src/**/*.java', 'plugins/**/src/**/*.java', 'tools/flink-lineage/src/**/*.java'
+    exclude '**/build/**'
+}
+['formatJava': ['--aosp', '--replace'], 'checkJavaFormat': ['--aosp', '--dry-run', '--set-exit-if-changed']].each { taskName, flags ->
+    tasks.register(taskName, JavaExec) {
+        classpath = configurations.javaFormatter
+        mainClass = 'com.google.googlejavaformat.java.Main'
+        inputs.files(javaSources)
+        jvmArgs = ['api', 'file', 'parser', 'tree', 'util', 'code'].collect {
+            "--add-exports=jdk.compiler/com.sun.tools.javac.${it}=ALL-UNNAMED"
+        }
+        workingDir = rootDir
+        doFirst {
+            def sourceList = new File(temporaryDir, 'java-sources.txt')
+            sourceList.setText(javaSources.files.collect { rootProject.relativePath(it) }.sort().join('\n'), 'UTF-8')
+            args = flags + ["@${sourceList.absolutePath}"]
+        }
+    }
+}
+tasks.named('check') {
+    dependsOn javaModules.collect { it.tasks.named('check') }
+    dependsOn 'verifyArchitecture'
+    dependsOn 'checkJavaFormat'
+}

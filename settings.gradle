@@ -1,0 +1,4 @@
+rootProject.name = 'catalogx'
+include 'backend:catalogx-spi', 'backend:catalogx-core', 'backend:catalogx-infrastructure', 'backend:catalogx-server'
+include 'plugins:catalogx-gravitino-solon-plugin', 'plugins:catalogx-swanlake-solon-plugin'
+include 'backend:catalogx-lance-worker'
